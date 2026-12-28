@@ -2,6 +2,8 @@
 
 Site de demonstração para hamburguerias, com cardápio, carrinho e pedido pelo WhatsApp.
 
+**Ver o site:** <https://hamburgueria-dois-andares.marinn.workers.dev>
+
 > **Hamburgueria fictícia.** O nome, os preços, o endereço e os contatos são inventados.
 
 ![Página inicial no computador](imagens/computador.png)
@@ -69,9 +71,9 @@ Em um site real, remova também a faixa de aviso do topo e a linha `noindex` de 
 
 ## Publicação
 
-O site será publicado na [Cloudflare Workers](https://workers.cloudflare.com/), conectada a este repositório. Com a conexão ativa, cada push na branch `main` atualiza o site.
+O site está publicado na [Cloudflare Workers](https://workers.cloudflare.com/), conectada a este repositório. Cada push na branch `main` atualiza o site.
 
-**Endereço:** em breve.
+**Endereço:** <https://hamburgueria-dois-andares.marinn.workers.dev>
 
 ## Autor
 
