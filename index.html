@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dois Andares | Hamburgueria com pedido pelo WhatsApp (site de exemplo)</title>
+<meta name="description" content="Site de demonstração de uma hamburgueria fictícia: cardápio, carrinho e pedido pelo WhatsApp.">
+<!-- Remover a linha abaixo no site de um cliente real -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffb3c4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 14a13 10 0 0 1 26 0z' fill='%23e9973e'/><path d='M3 15h26v4H3z' fill='%23d92f1c'/><path d='M3 20h26v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z' fill='%23e9973e'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#cardapio">Ir para o cardápio</a>
+<p class="aviso">Site de demonstração. A hamburgueria, os preços e os contatos são fictícios.</p>
+
+<header class="abertura" id="inicio">
+  <div class="largura abertura-grade">
+    <div>
+      <p class="marca">Dois Andares</p>
+      <h1>O&nbsp;hambúrguer mais alto da rua.</h1>
+      <p class="chamada">Monte seu pedido aqui e envie pronto pelo WhatsApp. Entrega ou retirada no balcão.</p>
+      <a class="botao" href="#cardapio">Ver cardápio</a>
+      <p class="estado" id="estado"></p>
+    </div>
+    <div class="torre" id="torre" aria-hidden="true"></div>
+  </div>
+</header>
+
+<nav class="categorias" aria-label="Categorias do cardápio"><div class="largura" id="categorias"></div></nav>
+
+<main class="largura" id="cardapio">
+  <noscript><p>Ative o JavaScript para ver o cardápio e montar o pedido.</p></noscript>
+</main>
+
+<footer>
+  <div class="largura rodape">
+    <div><h2>Horários</h2><dl id="horarios"></dl></div>
+    <div><h2>Retirada</h2><p>Rua Exemplo, 22, Centro<br>Endereço fictício</p></div>
+    <div><h2>Contato</h2><p>(11) 00000-0000<br>Hamburgueria fictícia, criada para demonstração.</p></div>
+  </div>
+</footer>
+
+<button class="barra" id="abrir-carrinho" type="button" hidden><span id="barra-qtd"></span><span>Ver pedido</span><span id="barra-total"></span></button>
+<p class="so-leitor" id="anuncio" role="status"></p>
+
+<dialog id="janela-item" aria-labelledby="item-nome">
+  <form id="form-item">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <div class="item-desenho" id="item-desenho" aria-hidden="true"></div>
+    <div class="janela-corpo">
+      <h2 id="item-nome"></h2>
+      <p id="item-descricao"></p>
+      <fieldset><legend>Quer acrescentar algo?</legend><div id="item-adicionais"></div></fieldset>
+      <label class="campo" for="item-obs">Observação <small>(opcional)</small></label>
+      <input id="item-obs" maxlength="120" placeholder="Ex.: sem cebola" autocomplete="off">
+    </div>
+    <div class="janela-pe">
+      <div class="qtd"><button type="button" id="item-menos" aria-label="Diminuir quantidade">−</button><output id="item-qtd">1</output><button type="button" id="item-mais" aria-label="Aumentar quantidade">+</button></div>
+      <button class="botao" type="submit">Adicionar <span id="item-total"></span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="janela-carrinho" class="lateral" aria-labelledby="carrinho-titulo">
+  <form id="form-pedido">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <div class="janela-corpo">
+      <h2 id="carrinho-titulo">Seu pedido</h2>
+      <p id="carrinho-vazio">Nada por aqui ainda. Escolha um item do cardápio.</p>
+      <ul id="carrinho-itens"></ul>
+      <div id="dados">
+        <fieldset class="opcoes"><legend>Como prefere receber?</legend>
+          <label><input type="radio" name="tipo" value="Entrega" checked> Entrega</label>
+          <label><input type="radio" name="tipo" value="Retirada"> Retirada</label>
+        </fieldset>
+        <label class="campo" for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="name" maxlength="80" required>
+        <div id="campo-endereco">
+          <label class="campo" for="endereco">Endereço de entrega</label>
+          <input id="endereco" name="endereco" autocomplete="street-address" maxlength="200" placeholder="Rua, número, bairro e complemento" required>
+        </div>
+        <label class="campo" for="pagamento">Pagamento</label>
+        <select id="pagamento" name="pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+        <div id="campo-troco" hidden>
+          <label class="campo" for="troco">Troco para quanto? <small>(opcional)</small></label>
+          <input id="troco" name="troco" inputmode="decimal" maxlength="12" placeholder="Ex.: 100">
+        </div>
+        <label class="campo" for="obs">Observação do pedido <small>(opcional)</small></label>
+        <input id="obs" name="obs" maxlength="200" placeholder="Ex.: refrigerante de guaraná" autocomplete="off">
+        <dl class="contas" id="contas"></dl>
+      </div>
+    </div>
+    <div class="janela-pe" id="carrinho-pe">
+      <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+      <p id="aviso-fechado"></p>
+    </div>
+  </form>
+</dialog>
+
+<script src="cardapio.js"></script>
+<script src="desenho.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
